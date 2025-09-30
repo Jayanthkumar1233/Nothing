@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useCreateUserWithEmailAndPassword } from 'react-firebase-hooks/auth';
 import { auth } from '@/app/lib/firebase';
 import { useRouter } from 'next/navigation';
@@ -30,13 +30,15 @@ export default function SignUpPage() {
     }
   };
 
-  if (error) {
-    toast({
-      variant: 'destructive',
-      title: 'Error signing up',
-      description: error.message,
-    });
-  }
+  useEffect(() => {
+    if (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error signing up',
+        description: error.message,
+      });
+    }
+  }, [error, toast]);
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background">
