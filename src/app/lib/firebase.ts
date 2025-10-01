@@ -10,7 +10,7 @@ const firebaseConfig = {
   messagingSenderId: '741593792421',
 };
 
-// Initialize Firebase
+// Initialize Firebase for SSR
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
