@@ -20,13 +20,9 @@ export default function SignUpPage() {
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
-    try {
-      const result = await createUserWithEmailAndPassword(email, password);
-       if (result) {
-        router.push('/');
-      }
-    } catch (e) {
-      console.error(e)
+    const result = await createUserWithEmailAndPassword(email, password);
+    if (result) {
+      router.push('/');
     }
   };
 
@@ -39,6 +35,12 @@ export default function SignUpPage() {
       });
     }
   }, [error, toast]);
+
+  useEffect(() => {
+    if (user) {
+      router.push('/');
+    }
+  }, [user, router]);
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background">

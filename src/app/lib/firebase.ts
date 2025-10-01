@@ -3,12 +3,12 @@ import { initializeApp, getApps } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 
 const firebaseConfig = {
-  "apiKey": "FIREBASE_API_KEY",
-  "authDomain": "FIREBASE_AUTH_DOMAIN",
-  "projectId": "FIREBASE_PROJECT_ID",
-  "storageBucket": "FIREBASE_STORAGE_BUCKET",
-  "messagingSenderId": "FIREBASE_MESSAGING_SENDER_ID",
-  "appId": "FIREBASE_APP_ID"
+  "projectId": "studio-2511042965-ade90",
+  "appId": "1:741593792421:web:37793637dc5788a02fb24c",
+  "apiKey": "AIzaSyDGPuxaKD2tleCzWFjDGy4m8k6wIWuTe2Q",
+  "authDomain": "studio-2511042965-ade90.firebaseapp.com",
+  "measurementId": "",
+  "messagingSenderId": "741593792421"
 };
 
 // Initialize Firebase
