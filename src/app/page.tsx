@@ -2,13 +2,13 @@
 
 import { Header } from '@/components/header';
 import { CodeLingoClient } from '@/components/codelingo-client';
-import { useAuth } from '@/components/auth-provider';
+import { useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Spinner } from '@/components/spinner';
 
 export default function Home() {
-  const { user, loading } = useAuth();
+  const { user, isUserLoading: loading } = useUser();
   const router = useRouter();
 
   useEffect(() => {

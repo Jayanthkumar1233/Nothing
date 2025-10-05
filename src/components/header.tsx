@@ -1,10 +1,9 @@
 import { CodeXml } from 'lucide-react';
 import { UserNav } from './user-nav';
-import { auth } from '@/app/lib/firebase';
-import { useAuthState } from 'react-firebase-hooks/auth';
+import { useUser } from '@/firebase';
 
 export function Header() {
-  const [user] = useAuthState(auth);
+  const { user } = useUser();
 
   return (
     <header className="border-b">
