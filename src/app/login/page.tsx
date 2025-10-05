@@ -33,7 +33,7 @@ export default function LoginPage() {
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
-    signInWithEmailAndPassword(email, password);
+    await signInWithEmailAndPassword(email, password);
   };
   
   const handlePasswordReset = async () => {
@@ -45,14 +45,29 @@ export default function LoginPage() {
       });
       return;
     }
-    const success = await sendPasswordResetEmail(resetEmail);
-    if (success) {
-      toast({
-        title: 'Password Reset Email Sent',
-        description: 'Check your inbox for a link to reset your password.',
+    try {
+      const success = await sendPasswordResetEmail(resetEmail);
+      if (success) {
+        toast({
+          title: 'Password Reset Email Sent',
+          description: 'Check your inbox for a link to reset your password.',
+        });
+        setIsResetDialogOpen(false);
+        setResetEmail('');
+      } else {
+        // This case might not be hit if errors are thrown, but is good for robustness.
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'Could not send password reset email. Please try again.',
+        });
+      }
+    } catch (e: any) {
+       toast({
+        variant: 'destructive',
+        title: 'Error sending email',
+        description: e.message || 'An unexpected error occurred.',
       });
-      setIsResetDialogOpen(false);
-      setResetEmail('');
     }
   };
 
