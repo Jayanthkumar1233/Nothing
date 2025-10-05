@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useEffect, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { useToast } from '@/hooks/use-toast';
 import { explainCode, type ExplanationState } from '@/app/actions';
 import { PROGRAMMING_LANGUAGES, TRANSLATION_LANGUAGES } from '@/app/lib/constants';
@@ -45,7 +45,7 @@ function SubmitButton() {
 }
 
 export function CodeLingoClient() {
-  const [state, formAction] = useFormState(explainCode, initialState);
+  const [state, formAction] = useActionState(explainCode, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
