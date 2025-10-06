@@ -11,6 +11,15 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { CodeXml } from 'lucide-react';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
   Dialog,
   DialogContent,
   DialogHeader,
@@ -25,6 +34,10 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [resetEmail, setResetEmail] = useState('');
   const [isResetDialogOpen, setIsResetDialogOpen] = useState(false);
+  const [errorDialog, setErrorDialog] = useState<{ isOpen: boolean; message: string }>({
+    isOpen: false,
+    message: '',
+  });
 
   const [signInWithEmailAndPassword, user, loading, error] = useSignInWithEmailAndPassword(auth);
   const [sendPasswordResetEmail, sending, resetError] = useSendPasswordResetEmail(auth);
@@ -55,7 +68,6 @@ export default function LoginPage() {
         setIsResetDialogOpen(false);
         setResetEmail('');
       } else {
-        // This case might not be hit if errors are thrown, but is good for robustness.
         toast({
           variant: 'destructive',
           title: 'Error',
@@ -79,13 +91,9 @@ export default function LoginPage() {
       } else {
         description = error.message;
       }
-      toast({
-        variant: 'destructive',
-        title: 'Error signing in',
-        description: description,
-      });
+      setErrorDialog({ isOpen: true, message: description });
     }
-  }, [error, toast]);
+  }, [error]);
 
   useEffect(() => {
     if (resetError) {
@@ -163,6 +171,22 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
+
+      <AlertDialog open={errorDialog.isOpen} onOpenChange={(isOpen) => setErrorDialog({ ...errorDialog, isOpen })}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Error Signing In</AlertDialogTitle>
+            <AlertDialogDescription>
+              {errorDialog.message}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={() => setErrorDialog({ isOpen: false, message: '' })}>
+              OK
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <Dialog open={isResetDialogOpen} onOpenChange={setIsResetDialogOpen}>
         <DialogContent className="sm:max-w-[425px]">
