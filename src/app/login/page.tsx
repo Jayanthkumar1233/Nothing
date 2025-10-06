@@ -50,7 +50,7 @@ export default function LoginPage() {
       if (success) {
         toast({
           title: 'Password Reset Email Sent',
-          description: 'Check your inbox for a link to reset your password.',
+          description: 'Check your inbox (and spam folder) for a link to reset your password.',
         });
         setIsResetDialogOpen(false);
         setResetEmail('');
@@ -73,10 +73,16 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (error) {
+      let description = 'An unexpected error occurred.';
+      if (error.code === 'auth/invalid-credential') {
+        description = 'Wrong email or password entered.';
+      } else {
+        description = error.message;
+      }
       toast({
         variant: 'destructive',
         title: 'Error signing in',
-        description: error.message,
+        description: description,
       });
     }
   }, [error, toast]);
