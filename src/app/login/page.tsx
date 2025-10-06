@@ -173,7 +173,7 @@ export default function LoginPage() {
       </div>
 
       <AlertDialog open={errorDialog.isOpen} onOpenChange={(isOpen) => setErrorDialog({ ...errorDialog, isOpen })}>
-        <AlertDialogContent>
+        <AlertDialogContent className="bg-muted">
           <AlertDialogHeader>
             <AlertDialogTitle>Error Signing In</AlertDialogTitle>
             <AlertDialogDescription>
